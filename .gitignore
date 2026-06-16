@@ -1,0 +1,19 @@
+# Python / Environnements virtuels
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Variables d'environnement / Secrets
+.env
+
+# Données (Très important en Data pour éviter de saturer Git)
+*.csv
+*.json
+*.parquet
+data/
+
+# IDE
+.vscode/
+.idea/
