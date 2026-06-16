@@ -17,3 +17,13 @@ data/
 # IDE
 .vscode/
 .idea/
+
+# Ignorer l'environnement virtuel Python
+venv/
+.venv/
+env/
+__pycache__/
+
+# Ignorer les gros fichiers de données
+data/
+*.csv
