@@ -1,4 +1,14 @@
 # Medical Data Compression Pipeline for Hadoop
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Hadoop](https://img.shields.io/badge/Apache%20Hadoop-3.x-yellow.svg)
+![Spark](https://img.shields.io/badge/PySpark-Active-orange.svg)
+![Machine Learning](https://img.shields.io/badge/Scikit--Learn-ML-green.svg)
+
+## 🛠️ Tech Stack & Infrastructure
+* **Storage Layer:** Native Single-Node Apache Hadoop (HDFS) deployed on Linux.
+* **Processing Layer:** Apache Spark (PySpark) with Parquet columnar storage.
+* **AI Core:** Scikit-Learn (Decision Trees) & custom Metaheuristic Optimization.
+* **Environment:** Java OpenJDK 17, Linux.
 
 This project implements an intelligent pipeline for compressing and storing medical data in a Hadoop HDFS cluster. It uses a machine learning model to predict the best compression strategy and a metaheuristic to find the optimal compression configuration.
 
@@ -15,17 +25,29 @@ This project implements an intelligent pipeline for compressing and storing medi
 - `data/`: A directory containing the medical data to be processed.
 - `rapport_output/`: This directory will contain the output of the performance evaluation.
 - `requirements.txt`: A list of the Python packages required to run the project.
+- 
+## 📊 Datasets & Data Sources
+This project processes three distinct types of complex medical data to simulate a real-world hospital data lake ingestion:
 
-## Data
+1. **High-Frequency Time Series (ECG):**
+   - File: `mitbih_test.csv`
+   - Source: [MIT-BIH ECG Heartbeat Categorization Dataset](https://www.kaggle.com/datasets/shayanfazeli/heartbeat)
+2. **Medical Imaging Metadata (DICOM):**
+   - File: `train_dicom_metadata_cleaned.csv`
+   - Source: [VinBigData Chest X-ray Abnormalities Detection](https://www.kaggle.com/c/vinbigdata-chest-xray-abnormalities-detection)
+3. **Tabular Clinical Records (ICD-10):**
+   - File: `metadata_age_sex_icd10status.csv`
+   - Source: Derived from [PTB-XL Clinical Database](https://physionet.org/content/ptb-xl/)
 
-The `data` directory contains the CSV files to be processed. The primary files used for demonstration and evaluation are:
+## 🏗️ Architecture Highlight: Native Linux Deployment
+this project runs on a **natively configured Single-Node Hadoop Cluster** directly on a Linux environment. It handles custom daemon configurations (NameNode, DataNode) and SSH key authentications...
+## 🏆 Key Performance Results
+The hybrid AI pipeline significantly outperforms standard static compression methods, eliminating CPU bottlenecks during data ingestion.
 
--   `mitbih_test.csv`: A sizable dataset, likely containing ECG (electrocardiogram) recordings for arrhythmia detection. Due to its size, the pipeline often selects a balanced compression strategy.
--   `train_dicom_metadata_cleaned.csv`: A medium-sized file containing cleaned metadata from DICOM files. This could include information like patient IDs, study descriptions, and image parameters.
--   `metadata_age_sex_icd10status.csv`: A smaller file that likely contains patient demographic data (age, sex) linked to ICD-10 diagnostic codes.
+![Performance Comparison](rapport_output/comparatif_performances.png)
 
-These files represent a range of sizes and data types, showcasing the pipeline's ability to adapt its compression strategy accordingly.
-
+* **+70% Speed Increase:** On heavy time-series data (ECG signals), the pipeline dynamically selected a lighter compression level, reducing processing time from 18.2s to 5.4s.
+* **7x Storage Reduction:** On highly compressible clinical metadata, the metaheuristic prioritized space, achieving a 7.00x compression ratio using BZ2.
 ## How it Works
 
 The pipeline processes each CSV file in the `data` directory as follows:
