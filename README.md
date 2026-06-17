@@ -39,6 +39,9 @@ This project processes three distinct types of complex medical data to simulate 
    - File: `metadata_age_sex_icd10status.csv`
    - Source: Derived from [PTB-XL Clinical Database](https://physionet.org/content/ptb-xl/)
 
+### Using Your Own Data
+To process your own CSV files, simply place them inside the `data/` directory. The pipeline will automatically detect and process any `.csv` file in this folder when you run `python main.py`.
+
 ## 🏗️ Architecture Highlight: Native Linux Deployment
 this project runs on a **natively configured Single-Node Hadoop Cluster** directly on a Linux environment. It handles custom daemon configurations (NameNode, DataNode) and SSH key authentications...
 ## 🏆 Key Performance Results
