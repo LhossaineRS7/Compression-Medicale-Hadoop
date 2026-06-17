@@ -2,3 +2,5 @@ pyspark
 scikit-learn
 joblib
 numpy
+matplotlib
+pandas
